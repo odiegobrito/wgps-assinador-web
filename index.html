@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .fade-up {
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loader {
+      border: 2px solid transparent;
+      border-top: 2px solid white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-[#0d0d0d] via-[#111827] to-[#0d0d0d] flex items-center justify-center min-h-screen">
+
+  <div class="relative w-full max-w-md p-8 bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl text-white border border-white/10 fade-up">
+
+    <!-- Logo -->
+    <img src="./images/logoprincipal.png" 
+         class="w-28 mx-auto mb-6 opacity-90 hover:scale-105 transition duration-300" />
+
+    <h1 class="text-2xl font-bold text-center">Bem-vindo</h1>
+    <p class="text-center text-gray-400 mb-8 text-sm">Assinador Online</p>
+
+    <!-- Email -->
+    <div class="relative mb-4">
+      <input id="email" type="email" placeholder=" "
+        class="peer w-full p-3 bg-white/10 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition" />
+      <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
+        peer-placeholder-shown:top-3
+        peer-focus:-top-2
+        peer-focus:text-xs
+        peer-focus:text-blue-400">
+        Email
+      </label>
+    </div>
+
+    <p id="erroEmail" class="text-red-400 text-sm mb-2 hidden">
+      Email inválido
+    </p>
+
+    <!-- Senha -->
+    <div class="relative mb-4">
+      <input id="senha" type="password" placeholder=" "
+        class="peer w-full p-3 bg-white/10 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 transition" />
+
+      <label class="absolute left-3 top-3 text-gray-400 text-sm transition-all
+        peer-placeholder-shown:top-3
+        peer-focus:-top-2
+        peer-focus:text-xs
+        peer-focus:text-blue-400">
+        Senha
+      </label>
+
+      <button onclick="toggleSenha()" 
+  class="absolute right-3 top-3 text-gray-400 hover:text-white transition">
+
+  <svg xmlns="http://www.w3.org/2000/svg" 
+    class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+
+    <!-- OLHO ABERTO -->
+    <g id="eyeOpen" class="transition-opacity duration-300">
+      <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+      <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7
+        -1.274 4.057-5.065 7-9.542 7
+        -4.477 0-8.268-2.943-9.542-7z"/>
+    </g>
+
+    <!-- OLHO FECHADO -->
+    <g id="eyeClosed" class="opacity-0 transition-opacity duration-300">
+      <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M3 3l18 18"/>
+      <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M10.584 10.587a3 3 0 004.243 4.243"/>
+      <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M9.88 5.09A9.953 9.953 0 0112 5c4.478 0 8.269 2.943 9.543 7
+        a9.97 9.97 0 01-1.249 2.592M6.1 6.1A9.956 9.956 0 002.458 12
+        c1.274 4.057 5.065 7 9.542 7 1.385 0 2.705-.272 3.908-.764"/>
+    </g>
+
+  </svg>
+
+</button>
+    </div>
+
+    <button class="text-sm text-gray-400 mb-6 hover:text-white transition">
+      Esqueci minha senha
+    </button>
+
+    <!-- Botão -->
+    <button 
+      id="btnLogin"
+      onclick="handleLogin()"
+      class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-400 
+             flex items-center justify-center gap-2 transition-all duration-200 
+             hover:scale-[0.97] active:scale-95"
+    >
+      <span id="btnText">Entrar</span>
+      <div id="loader" class="loader hidden"></div>
+    </button>
+
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

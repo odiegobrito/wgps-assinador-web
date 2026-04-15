@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contrato Assinado</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md text-center">
+
+    <h1 class="text-2xl font-bold mb-2">
+      CONTRATO ASSINADO ✅
+    </h1>
+
+    <p id="fileName" class="text-gray-400 mb-6"></p>
+
+    <!-- Status -->
+    <div id="status" class="mb-6"></div>
+
+    <!-- Botão Download -->
+    <a 
+      id="downloadBtn"
+      class="block w-full py-3 rounded-lg bg-blue-600 opacity-50 pointer-events-none transition"
+    >
+      📥 Baixar PDF Assinado
+    </a>
+
+    <!-- Voltar -->
+    <button 
+      onclick="goHome()"
+      class="mt-6 text-gray-500 text-sm"
+    >
+      Voltar ao início
+    </button>
+
+  </div>
+
+<script src="./js/received.js"></script>
+
+</body>
+</html>

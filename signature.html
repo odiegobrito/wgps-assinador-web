@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assinatura</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+  <style>
+    .fade-up {
+      animation: fadeUp 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-white min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-5xl grid md:grid-cols-2 gap-6 fade-up">
+
+    <div class="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-xl">
+
+      <h1 id="contractName" class="text-lg font-semibold mb-4 text-center"></h1>
+
+      <div class="bg-white rounded-xl p-4 text-black">
+
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-semibold">ASSINE AQUI</span>
+          <button onclick="clearCanvas()" 
+            class="text-sm text-red-500 hover:opacity-70 transition">
+            Limpar
+          </button>
+        </div>
+
+        <canvas id="canvas" class="w-full border rounded-lg"></canvas>
+
+        <div class="flex items-center gap-2 mt-3 text-sm">
+          <div id="statusDot" class="w-2 h-2 bg-gray-400 rounded-full"></div>
+          <span id="statusText">Aguardando assinatura...</span>
+        </div>
+
+      </div>
+
+      <button 
+        onclick="generateSignaturePreview()"
+        class="w-full mt-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm"
+      >
+        Usar assinatura
+      </button>
+
+    </div>
+
+    <div class="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-xl">
+
+      <h2 class="text-sm text-gray-400 mb-3">Posicione sua assinatura</h2>
+
+      <div id="pdfPreview" class="relative bg-white rounded-xl h-[500px] overflow-hidden">
+
+
+        <img 
+          id="signatureDrag"
+          class="absolute hidden cursor-move transition-transform active:scale-95"
+          style="width: 150px;"
+        />
+
+      </div>
+
+      <!-- Botão final -->
+      <button 
+        id="confirmBtn"
+        onclick="handleConfirm()"
+        class="w-full mt-6 py-3 rounded-xl bg-gray-700 opacity-50 cursor-not-allowed transition-all"
+        disabled
+      >
+        Finalizar Assinatura →
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="./js/pdf.js"></script>
+  <script src="./js/signature.js"></script>
+
+</body>
+</html>

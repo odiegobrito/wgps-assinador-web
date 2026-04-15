@@ -1,0 +1,12 @@
+#pdfPreview {
+  position: relative;
+}
+
+#pdfPreview iframe {
+  pointer-events: none;
+}
+
+#signatureDrag {
+  position: absolute;
+  z-index: 9999;
+}
